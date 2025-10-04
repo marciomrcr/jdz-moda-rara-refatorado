@@ -62,11 +62,7 @@ const Header = () => {
       <div className="container mx-auto px-4 py-4 max-w-full">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <motion.div
-            className="flex items-center space-x-2"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-          >
+          <div className="flex items-center space-x-2">
             <Link
               href="/"
               onClick={() =>
@@ -76,6 +72,7 @@ const Header = () => {
                   isRoute: false,
                 })
               }
+              className="block"
             >
               <h1
                 className={`text-2xl font-bold transition-colors duration-300 ${
@@ -85,7 +82,7 @@ const Header = () => {
                 JDZ <span className="text-blue-600">Moda Rara</span>
               </h1>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">

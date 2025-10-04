@@ -3,7 +3,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetContent,
@@ -14,8 +13,8 @@ import {
 import { categories, collections } from "@/data";
 import type { ProductFilter } from "@/types";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronUp, Filter, Search, X } from "lucide-react";
-import React, { useState } from "react";
+import { ChevronDown, ChevronUp, Filter, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 interface ProductFiltersProps {
   filters: ProductFilter;
@@ -28,11 +27,15 @@ const ProductFilters: React.FC<ProductFiltersProps> = ({
   onFiltersChange,
   productCount,
 }) => {
+  const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
     new Set(["categories", "gender"])
   );
-  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const genderOptions = [
     { id: "feminino", name: "Feminino" },
@@ -71,7 +74,6 @@ const ProductFilters: React.FC<ProductFiltersProps> = ({
 
   const clearFilters = () => {
     onFiltersChange({});
-    setSearchTerm("");
   };
 
   const getActiveFiltersCount = () => {
@@ -84,18 +86,23 @@ const ProductFilters: React.FC<ProductFiltersProps> = ({
     return count;
   };
 
+  // Loading state para evitar erro de hidratação
+  if (!isMounted) {
+    return (
+      <div className="space-y-4">
+        <div className="lg:hidden">
+          <div className="w-full h-10 bg-gray-200 animate-pulse rounded-md"></div>
+        </div>
+        <div className="hidden lg:block">
+          <div className="w-full h-96 bg-gray-200 animate-pulse rounded-md"></div>
+        </div>
+      </div>
+    );
+  }
+
   const FilterContent = () => (
     <div className="space-y-6">
       {/* Search */}
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-        <Input
-          placeholder="Buscar produtos..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10"
-        />
-      </div>
 
       {/* Categories */}
       <div className="space-y-3">

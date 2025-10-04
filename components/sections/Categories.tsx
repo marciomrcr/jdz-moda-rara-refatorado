@@ -2,18 +2,24 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { categories, companyInfo, getProductsByCategory } from "@/data";
+import { categories, getProductsByCategory } from "@/data";
 import { motion } from "framer-motion";
 import { ArrowRight, Palette, Scissors, Shirt } from "lucide-react";
 import Image from "next/image";
 
 const Categories = () => {
-  const handleCategoryContact = (categoryName: string) => {
-    const message = `Olá! Gostaria de saber mais sobre os produtos da categoria: ${categoryName}`;
-    const whatsappUrl = `https://wa.me/${
-      companyInfo.whatsapp
-    }?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank");
+  const handleCategoryView = (categoryId: string) => {
+    // Encontrar a seção de produtos e rolar até ela
+    const productsSection = document.querySelector("#produtos");
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: "smooth" });
+
+      // Disparar um evento customizado para filtrar por categoria
+      const categoryFilterEvent = new CustomEvent("filterByCategory", {
+        detail: { categoryId },
+      });
+      window.dispatchEvent(categoryFilterEvent);
+    }
   };
 
   const categoryIcons: Record<
@@ -103,7 +109,7 @@ const Categories = () => {
                     {/* Hover Button */}
                     <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-4 group-hover:translate-x-0">
                       <motion.button
-                        onClick={() => handleCategoryContact(category.name)}
+                        onClick={() => handleCategoryView(category.id)}
                         className="p-3 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors duration-200"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
@@ -115,7 +121,7 @@ const Categories = () => {
 
                   <CardContent className="p-6">
                     <Button
-                      onClick={() => handleCategoryContact(category.name)}
+                      onClick={() => handleCategoryView(category.id)}
                       className="w-full bg-gray-900 hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-2"
                     >
                       <span>Ver {category.name.toLowerCase()}</span>

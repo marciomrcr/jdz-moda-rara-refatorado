@@ -41,7 +41,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) => {
       whileHover={{ y: -5 }}
       className="group"
     >
-      <Card className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 bg-white">
+      <Card className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 bg-white h-full flex flex-col">
         <div className="relative overflow-hidden">
           {/* Product Image */}
           <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
@@ -90,27 +90,27 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) => {
           </div>
         </div>
 
-        <CardContent className="p-4">
+        <CardContent className="p-4 flex-1 flex flex-col">
           {/* Product Info */}
-          <div className="space-y-3">
-            <div>
-              <h3 className="font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors duration-300 line-clamp-2">
+          <div className="space-y-3 flex-1">
+            <div className="min-h-[80px] flex flex-col justify-start">
+              <h3 className="font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors duration-300 line-clamp-2 leading-tight">
                 {product.name}
               </h3>
-              <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+              <p className="text-sm text-gray-500 mt-1 line-clamp-2 leading-relaxed">
                 {product.description}
               </p>
             </div>
 
             {/* Colors */}
             {product.colors && product.colors.length > 0 && (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 min-h-[24px]">
                 <span className="text-xs text-gray-500">Cores:</span>
                 <div className="flex space-x-1">
                   {product.colors.slice(0, 3).map((color, idx) => (
                     <div
                       key={idx}
-                      className="w-4 h-4 rounded-full border-2 border-gray-200"
+                      className="w-4 h-4 rounded-full border-2 border-gray-200 flex-shrink-0"
                       style={{
                         backgroundColor: color.toLowerCase().includes("azul")
                           ? "#3b82f6"
@@ -140,13 +140,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) => {
 
             {/* Sizes */}
             {product.sizes && product.sizes.length > 0 && (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2 min-h-[32px]">
                 <span className="text-xs text-gray-500">Tamanhos:</span>
                 <div className="flex flex-wrap gap-1">
                   {product.sizes.slice(0, 4).map((size, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-gray-100 px-2 py-1 rounded"
+                      className="text-xs bg-gray-100 px-2 py-1 rounded flex-shrink-0"
                     >
                       {size}
                     </span>
@@ -159,12 +159,15 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) => {
                 </div>
               </div>
             )}
+          </div>
 
+          {/* Price and Action Section - Fixed at bottom */}
+          <div className="mt-auto space-y-3 pt-4">
             {/* Price */}
             <div className="flex items-center justify-between">
               <div className="flex flex-col">
                 <div className="flex items-center space-x-2">
-                  <span className="text-2xl font-bold text-gray-900">
+                  <span className="text-xl font-bold text-gray-900">
                     R$ {product.price.toFixed(2).replace(".", ",")}
                   </span>
                   {product.precoOriginal && (
